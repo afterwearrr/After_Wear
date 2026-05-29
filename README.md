@@ -78,6 +78,8 @@
         nav.scrolled .nav-links a { color: var(--dark); }
         .nav-links a:hover { color: var(--rose); }
         .nav-right { display: flex; align-items: center; gap: 20px; }
+        
+        /* Estilo general para botones del nav */
         .nav-cta {
             display: inline-flex; align-items: center; gap: 6px;
             font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
@@ -88,6 +90,7 @@
         .nav-cta:hover { background: var(--rose); border-color: var(--rose); color: var(--white); }
         nav.scrolled .nav-cta { color: var(--dark); border-color: var(--rose); }
         nav.scrolled .nav-cta:hover { background: var(--rose); color: var(--white); }
+        
         .hamburger {
             display: none; flex-direction: column; gap: 5px;
             cursor: pointer; background: none; border: none; padding: 4px;
@@ -497,6 +500,18 @@
             letter-spacing: 1px;
         }
 
+        /* ─── FLOATING INSTAGRAM BUTTON (NUEVO) ─── */
+        .floating-ig-btn {
+            position: fixed; bottom: 90px; right: 28px; z-index: 900;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 28px;
+            text-decoration: none; box-shadow: 0 4px 20px rgba(214, 36, 159, 0.4);
+            transition: all 0.3s; animation: pulse-ig 2s infinite;
+        }
+        .floating-ig-btn:hover { transform: scale(1.1); }
+
         /* ─── WHATSAPP FLOAT ─── */
         .whatsapp-float {
             position: fixed; bottom: 28px; right: 28px; z-index: 900;
@@ -533,6 +548,10 @@
         @keyframes pulse-wa {
             0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
             50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+        }
+        @keyframes pulse-ig {
+            0%, 100% { box-shadow: 0 4px 20px rgba(214, 36, 159, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(214, 36, 159, 0.6); }
         }
 
         .reveal {
@@ -596,9 +615,15 @@
             <li><a href="#contact">Contacto</a></li>
         </ul>
         <div class="nav-right">
+            <!-- BOTÓN WHATSAPP EN EL NAV -->
             <a href="https://wa.me/573001234567" target="_blank" class="nav-cta">
                 <iconify-icon icon="mdi:whatsapp"></iconify-icon> WhatsApp
             </a>
+            <!-- BOTÓN INSTAGRAM AGREGADO AL NAV (Para que sea visible arriba) -->
+            <a href="https://www.instagram.com/aft_erwear/" target="_blank" class="nav-cta" style="border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);">
+                <iconify-icon icon="mdi:instagram"></iconify-icon> IG
+            </a>
+
             <button class="hamburger" id="menuBtn" aria-label="Menú">
                 <span></span><span></span><span></span>
             </button>
@@ -936,7 +961,8 @@
                 <div>
                     <h4 style="font-size:13px;font-weight:500;color:var(--darker);margin-bottom:12px;">Síguenos</h4>
                     <div class="social-links">
-                        <a href="#" class="social-link" title="Instagram">
+                        <!-- AQUÍ ESTÁ EL BOTÓN DE INSTAGRAM EN CONTACTO (ARREGLADO) -->
+                        <a href="https://www.instagram.com/aft_erwear/" target="_blank" class="social-link" title="Instagram">
                             <iconify-icon icon="mdi:instagram"></iconify-icon>
                         </a>
                         <a href="#" class="social-link" title="TikTok">
@@ -989,6 +1015,11 @@
             <p>Hecho con <iconify-icon icon="lucide:heart" style="color:var(--rose);vertical-align:middle;font-size:12px;"></iconify-icon> en Colombia</p>
         </div>
     </footer>
+
+    <!-- ─── FLOATING INSTAGRAM BUTTON (NUEVO BOTÓN FLOTANTE) ─── -->
+    <a href="https://www.instagram.com/aft_erwear/" target="_blank" class="floating-ig-btn" title="Síguenos en Instagram">
+        <iconify-icon icon="mdi:instagram"></iconify-icon>
+    </a>
 
     <!-- ─── WHATSAPP FLOAT ─── -->
     <a href="https://wa.me/573001234567?text=Hola%20AFTERWEAR%2C%20me%20interesa%20conocer%20más%20sobre%20sus%20piezas" target="_blank" class="whatsapp-float" title="Escríbenos por WhatsApp">
